@@ -7,6 +7,14 @@ const connectToDatabase = require("./database");
 const Blog = require("./model/blogModel");
 
 app.use(express.json());
+const cors= require('cors')
+
+
+
+app.use(cors({
+  origin : "http://localhost:5173"
+}
+))
 
 // import gareko kina vane uta bata exort haneko thiyo
 const { multer, storage } = require("./middleware/multerConfig");
