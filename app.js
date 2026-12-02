@@ -34,7 +34,15 @@ app.get("/", (req, res) => {
 app.post("/blog", upload.single("image"), async (req, res) => {
   // Getting data from request body
   const { title, description, subtitle } = req.body;
-  const image = req.file;
+  let image;
+  if(req.file){
+     image = req.file.filename;
+
+  }
+  else{
+    image="ri.jpg"
+  }
+ 
 
   // today code
    console.log(req.body)
@@ -55,7 +63,7 @@ app.post("/blog", upload.single("image"), async (req, res) => {
     title: title,
     subtitle: subtitle,
     description: description,
-    image: image.filename, // so mathi const image  lekheko karan yeta image.file vayeko
+    image: image, // so mathi const image  lekheko karan yeta image.file vayeko
   });
 
   // Sending response
@@ -85,7 +93,7 @@ app.get("/blog/:id", async (req, res) => {
 //delete garna ko lagi
 app.delete("/blog/:id", async (req, res) => {
   const del = req.params.id;
-  const blog = await Blog.findById(del);
+ const blog = await Blog.findById(del);
   const imageName = blog.image;
 
   fs.unlink(`storage/${imageName}`, (err) => {
