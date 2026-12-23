@@ -11,10 +11,19 @@ const cors= require('cors')
 
 
 
+// app.use(cors({
+//   origin : "http://localhost:5173"
+// }
+// ))
+
 app.use(cors({
-  origin : "http://localhost:5173"
-}
-))
+  origin: [
+    "http://localhost:5173",
+    "https://practiceproject-six-wine.vercel.app"
+  ]
+}))
+
+
 
 // import gareko kina vane uta bata exort haneko thiyo
 const { multer, storage } = require("./middleware/multerConfig");
