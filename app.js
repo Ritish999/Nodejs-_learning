@@ -151,6 +151,14 @@ app.get("/blog", async (req, res) => {
 app.use(express.static("./storage"));
 
 // Starting the server
-app.listen(process.env.port, () => {
+
+// for hosting problem 
+// app.listen(process.env.port, () => {
+//   console.log("for the status ritis");
+// });
+
+const PORT = process.env.PORT || process.env.port || 4900;
+
+app.listen(PORT, "0.0.0.0", () => {
   console.log("for the status ritis");
 });
