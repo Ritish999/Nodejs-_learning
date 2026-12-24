@@ -16,13 +16,18 @@ const cors= require('cors')
 // }
 // ))
 
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://practiceproject-six-wine.vercel.app"
-  ]
-}))
-
+// app.use(cors({
+//   origin: [
+//     "http://localhost:5173",
+//     "https://practiceproject-six-wine.vercel.app"
+//   ]
+// }))
+app.use(
+  cors({
+    origin: ['https://practiceproject-six-wine.vercel.app'],
+    credentials: true, // only if you send cookies/auth credentials
+  })
+);
 
 
 // import gareko kina vane uta bata exort haneko thiyo
