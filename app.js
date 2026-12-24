@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const express = require("express");
@@ -7,7 +8,7 @@ const connectToDatabase = require("./database");
 const Blog = require("./model/blogModel");
 
 app.use(express.json());
-const cors= require('cors')
+const cors = require('cors');
 
 
 
@@ -22,10 +23,13 @@ const cors= require('cors')
 //     "https://practiceproject-six-wine.vercel.app"
 //   ]
 // }))
+
 app.use(
   cors({
-    origin: ['https://practiceproject-six-wine.vercel.app'],
-    credentials: true, // only if you send cookies/auth credentials
+    origin: [
+      "http://localhost:5173",
+      "https://practiceproject-six-wine.vercel.app"
+    ]
   })
 );
 
