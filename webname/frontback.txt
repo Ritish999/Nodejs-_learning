@@ -1,0 +1,3 @@
+url for backend=> https://onestbackenddeploy.onrender.com/
+
+forntend url =>https://practiceproject-six-wine.vercel.app/
